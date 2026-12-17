@@ -3,32 +3,592 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>1095 — Support & Privacy</title>
+  <meta name="color-scheme" content="light dark">
+  <title>Presence 1095 — Support &amp; Privacy</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('presence-1095-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #ECECE7; color: #111; max-width: 640px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { font-size: 36px; margin-bottom: 4px; letter-spacing: -1px; }
-    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; border-top: 1px solid #111; padding-top: 16px; margin-top: 32px; font-family: ui-monospace, monospace; }
-    .meta { font-family: ui-monospace, monospace; font-size: 12px; color: #666; }
-    a { color: #E83B19; }
+    :root {
+      --bg: #EAE8E1;
+      --header-bg: #DFDDD5;
+      --surface: #F3F1EB;
+      --btn-icon-bg: rgba(17, 17, 17, 0.09);
+      --btn-icon-hover: rgba(17, 17, 17, 0.15);
+      --ink: #121212;
+      --muted: #6C6B66;
+      --hairline: rgba(17, 17, 17, 0.11);
+      --red: #D12229;
+      --red-soft: rgba(209, 34, 41, 0.10);
+      --red-border: rgba(209, 34, 41, 0.34);
+      --pill-bg: #121212;
+      --pill-fg: #F3F1EB;
+      --pill-border: transparent;
+      --cta-bg: #121212;
+      --cta-fg: #F3F1EB;
+      --track-bg: rgba(17, 17, 17, 0.13);
+      --track-fill: #121212;
+      --tag-bg: rgba(17, 17, 17, 0.05);
+      --tag-border: rgba(17, 17, 17, 0.12);
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0F0F0F;
+        --header-bg: #1C1C1C;
+        --surface: #171717;
+        --btn-icon-bg: rgba(255, 255, 255, 0.10);
+        --btn-icon-hover: rgba(255, 255, 255, 0.17);
+        --ink: #EEEDE8;
+        --muted: #8C8B87;
+        --hairline: rgba(255, 255, 255, 0.10);
+        --red: #E0313A;
+        --red-soft: rgba(224, 49, 58, 0.13);
+        --red-border: rgba(224, 49, 58, 0.36);
+        --pill-bg: #1E1E1E;
+        --pill-fg: #EEEDE8;
+        --pill-border: rgba(255, 255, 255, 0.10);
+        --cta-bg: #EEEDE8;
+        --cta-fg: #111111;
+        --track-bg: rgba(255, 255, 255, 0.13);
+        --track-fill: #EEEDE8;
+        --tag-bg: rgba(255, 255, 255, 0.06);
+        --tag-border: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0F0F0F;
+      --header-bg: #1C1C1C;
+      --surface: #171717;
+      --btn-icon-bg: rgba(255, 255, 255, 0.10);
+      --btn-icon-hover: rgba(255, 255, 255, 0.17);
+      --ink: #EEEDE8;
+      --muted: #8C8B87;
+      --hairline: rgba(255, 255, 255, 0.10);
+      --red: #E0313A;
+      --red-soft: rgba(224, 49, 58, 0.13);
+      --red-border: rgba(224, 49, 58, 0.36);
+      --pill-bg: #1E1E1E;
+      --pill-fg: #EEEDE8;
+      --pill-border: rgba(255, 255, 255, 0.10);
+      --cta-bg: #EEEDE8;
+      --cta-fg: #111111;
+      --track-bg: rgba(255, 255, 255, 0.13);
+      --track-fill: #EEEDE8;
+      --tag-bg: rgba(255, 255, 255, 0.06);
+      --tag-border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-header {
+      position: relative;
+      background-color: var(--header-bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      padding-top: 22px;
+      padding-bottom: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .maple-leaf {
+      width: 28px;
+      height: 28px;
+      display: block;
+      color: var(--red);
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--btn-icon-bg);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .theme-btn:hover { background: var(--btn-icon-hover); }
+    .theme-btn:active { transform: scale(0.96); }
+    .theme-btn svg { width: 19px; height: 19px; }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .icon-sun { display: block; }
+      :root:not([data-theme="light"]) .icon-moon { display: none; }
+    }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .hero-num {
+      font-size: 62px;
+      font-weight: 300;
+      letter-spacing: -2.5px;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .hero-right {
+      text-align: right;
+      padding-bottom: 4px;
+    }
+
+    .micro-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-right-val {
+      font-size: 15px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--track-bg);
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 56%;
+      border-radius: 99px;
+      background: var(--track-fill);
+    }
+
+    .progress-tick {
+      position: absolute;
+      left: 66.67%;
+      top: -4px;
+      width: 2px;
+      height: 13px;
+      border-radius: 2px;
+      background: var(--red);
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .progress-labels a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .progress-labels a:hover { color: var(--ink); }
+
+    main {
+      padding: 20px 0 44px;
+    }
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 10px 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 13px;
+      margin-bottom: 24px;
+    }
+
+    .action-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    .cta-btn:hover { opacity: 0.85; }
+
+    .band-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 24px;
+      margin-bottom: 6px;
+    }
+
+    .band-dark {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      border: 1px solid var(--pill-border);
+    }
+
+    .band-red {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .band-pill .band-date {
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .grid-list {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .grid-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .grid-row:first-child { border-top: none; }
+
+    .rail {
+      padding: 16px 12px 16px 2px;
+      border-right: 1px solid var(--hairline);
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: -0.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .cell {
+      padding: 15px 4px 16px 18px;
+    }
+
+    .cell-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .cell p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cell a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--hairline);
+    }
+
+    .cell a:hover {
+      color: var(--red);
+      text-decoration-color: var(--red);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .disclaimer-box {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .disclaimer-box strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 48px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    footer .heart { color: var(--red); }
+
+    @media (max-width: 480px) {
+      .hero-num { font-size: 52px; }
+      .grid-row { grid-template-columns: 56px 1fr; }
+      .rail { font-size: 20px; }
+      .cell { padding-left: 14px; }
+    }
   </style>
 </head>
 <body>
-  <h1>1095</h1>
-  <p class="meta">CANADIAN CITIZENSHIP PHYSICAL PRESENCE LOG</p>
 
-  <h2 id="support">Support</h2>
-  <p>Questions, bug reports, or feedback: <a href="mailto:app_1095@plutodesign.studio">app_1095@plutodesign.studio</a></p>
-  <p><em>Disclaimer: 1095 is an independent estimation tool not affiliated with IRCC. Always verify final dates using IRCC's official Physical Presence Calculator before applying.</em></p>
+  <header class="app-header">
+    <div class="wrap header-inner">
+      <div class="top-bar">
+        <a href="#" class="brand-mark" aria-label="Presence 1095 Home">
+          <svg class="maple-leaf" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M50 6 L56 23 L64 19 L60 40 L77 31 L75 40 L92 46 L83 55 L86 64 L67 68 L69 75 L52.5 72 L53 94 L47 94 L47.5 72 L31 75 L33 68 L14 64 L17 55 L8 46 L25 40 L23 31 L40 40 L36 19 L44 23 Z"/>
+          </svg>
+        </a>
 
-  <h2 id="privacy">Privacy Policy</h2>
-  <p class="meta">Last updated: December 16, 2026</p>
-  <p><strong>1095</strong> does not collect, transmit, sell, or share any personal data.</p>
-  <ul>
-    <li><strong>On-device storage:</strong> Your PR start date, travel stays, and notes stay locally on your iPhone. Delete anytime in Settings or by uninstalling.</li>
-    <li><strong>No tracking:</strong> No accounts, analytics, ads, or location tracking.</li>
-    <li><strong>CSV export:</strong> Generated locally and shared only where you choose via iOS Share Sheet.</li>
-    <li><strong>In-App Purchases:</strong> Optional tips are processed entirely by Apple; no payment details reach the developer.</li>
-  </ul>
-  <p>Contact: <a href="mailto:app_1095@plutodesign.studio">app_1095@plutodesign.studio</a></p>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero-row">
+        <div class="hero-left">
+          <span class="hero-num">1095</span>
+          <span class="hero-sub">/ Presence</span>
+        </div>
+        <div class="hero-right">
+          <div class="micro-label">Presence 1095 · iOS</div>
+          <div class="hero-right-val">Support &amp; Privacy</div>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill"></div>
+        <div class="progress-tick"></div>
+      </div>
+
+      <div class="progress-labels">
+        <span>0</span>
+        <a href="#support">SUPPORT</a>
+        <a href="#privacy">PRIVACY</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="action-card">
+      <div class="action-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Questions, bugs, or feedback?</span>
+      </div>
+      <a class="cta-btn" href="mailto:app_1095@plutodesign.studio">Contact</a>
+    </div>
+
+    <div id="support" class="band-pill band-dark">
+      <span>Support</span>
+      <span class="band-date">Presence 1095</span>
+    </div>
+
+    <div class="grid-list">
+      <div class="grid-row">
+        <div class="rail">01</div>
+        <div class="cell">
+          <div class="cell-title">Direct Email Support</div>
+          <div class="tag-row"><span class="tag">Indie Dev</span></div>
+          <p>Contact <a href="mailto:app_1095@plutodesign.studio">app_1095@plutodesign.studio</a> for help with travel logs, CSV export, or restoring a tip purchase.</p>
+        </div>
+      </div>
+
+      <div class="grid-row">
+        <div class="rail">02</div>
+        <div class="cell">
+          <div class="cell-title">Official IRCC Verification</div>
+          <div class="tag-row"><span class="tag">730 PR</span><span class="tag">1,095</span><span class="tag">0.5×</span></div>
+          <p>Presence 1095 is an independent estimation tool and is not affiliated with IRCC. Always confirm final dates using the <a href="https://eservices.cic.gc.ca/rescalc/resCalcStartNew.do" target="_blank" rel="noopener">IRCC Physical Presence Calculator ↗</a> before applying.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="privacy" class="band-pill band-red">
+      <span>Privacy Policy</span>
+      <span class="band-date">16 Dec 2026</span>
+    </div>
+
+    <div class="grid-list">
+      <div class="grid-row">
+        <div class="rail">01</div>
+        <div class="cell">
+          <div class="cell-title">Zero Data Collection</div>
+          <div class="tag-row"><span class="tag">On-Device</span></div>
+          <p>Presence 1095 does not collect, transmit, sell, or share any personal information. Your PR dates, travel stays, and notes stay strictly on your iPhone. Delete all data anytime in Settings or by uninstalling.</p>
+        </div>
+      </div>
+
+      <div class="grid-row">
+        <div class="rail">02</div>
+        <div class="cell">
+          <div class="cell-title">No Accounts, Ads, or Tracking</div>
+          <div class="tag-row"><span class="tag">No GPS</span><span class="tag">No Analytics</span></div>
+          <p>No login required. Presence 1095 includes zero third-party analytics, advertising SDKs, or background location tracking.</p>
+        </div>
+      </div>
+
+      <div class="grid-row">
+        <div class="rail">03</div>
+        <div class="cell">
+          <div class="cell-title">Local CSV Export</div>
+          <div class="tag-row"><span class="tag">CSV</span></div>
+          <p>Exported travel logs are generated locally on your device and shared only where you choose via the standard iOS Share Sheet.</p>
+        </div>
+      </div>
+
+      <div class="grid-row">
+        <div class="rail">04</div>
+        <div class="cell">
+          <div class="cell-title">In-App Purchases</div>
+          <div class="tag-row"><span class="tag">StoreKit</span></div>
+          <p>Optional tips are processed entirely by Apple through the App Store. The developer never receives your payment or billing details. Questions: <a href="mailto:app_1095@plutodesign.studio">app_1095@plutodesign.studio</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>Disclaimer:</strong> Presence 1095 is an independent utility and is not affiliated with, endorsed by, or connected to Immigration, Refugees and Citizenship Canada (IRCC) or the Government of Canada.
+    </div>
+  </main>
+
+  <footer>
+    Made with <span class="heart" aria-hidden="true">♥</span> in Toronto
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function effectiveTheme() {
+        var forced = root.getAttribute('data-theme');
+        if (forced === 'light' || forced === 'dark') return forced;
+        return mq.matches ? 'dark' : 'light';
+      }
+
+      btn.addEventListener('click', function () {
+        var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('presence-1095-theme', next);
+      });
+    })();
+  </script>
 </body>
 </html>
